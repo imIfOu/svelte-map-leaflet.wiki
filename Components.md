@@ -2,20 +2,20 @@
 
 The central class of the API , it is used to create a map and manipulate it ( https://leafletjs.com/reference.html#map).
 
-#### Methods
+* Methods
 
 | name | description | type|
 |:----:|:-----------:|:----:|
 | **getInstance** | retrun leaflet Map instance | `L.Map` |
 
-#### Props
+* Props
 
 | name | description | type | default |
 |:----:|:-----------:|:----:|:-------:|
 | **options** | Map option see leafletjs documentation  | `Object` | `{}` |
 | **events** | List of events to listen | `Array` | `[]` |
 
-Exemple: 
+* Exemple: 
 
 ```svelte
 <script>
@@ -33,13 +33,13 @@ Exemple:
 
 Used to load and display tile layers on the map ( https://leafletjs.com/reference.html#tilelayer).
 
-#### Methods
+* Methods
 
 | name | description | type|
 |:----:|:-----------:|:----:|
 | **getInstance** | retrun leaflet tile instance | `L.TileLayer` |
 
-#### Props
+* Props
 
 | name | description | type | default |
 |:----:|:-----------:|:----:|:-------:|
@@ -51,7 +51,7 @@ Used to load and display tile layers on the map ( https://leafletjs.com/referenc
 | **name** | Control layers display name | `string` | `undefined` |
 | **events** | List of events to listen | `Array` | `[]` |
 
-Exemple: 
+* Exemple: 
 
 ```svelte
 <script>
@@ -76,13 +76,13 @@ Exemple:
 
 Used to load and display tile layers on the map ( https://leafletjs.com/reference.html#marker).
 
-#### Methods
+* Methods
 
 | name | description | type|
 |:----:|:-----------:|:----:|
 | **getInstance** | retrun leaflet Marker instance | `L.Marker` |
 
-#### Props
+* Props
 
 | name | description | type | default |
 |:----:|:-----------:|:----:|:-------:|
@@ -96,7 +96,7 @@ Used to load and display tile layers on the map ( https://leafletjs.com/referenc
 | **name** | Control layers display name | `string` | `undefined` |
 | **events** | List of events to listen | `Array` | `[]` |
 
-Exemple: 
+* Exemple: 
 
 ```svelte
 <script>
@@ -119,13 +119,13 @@ Exemple:
 
 Used to open popups in certain places of the map ( https://leafletjs.com/reference.html#popup).
 
-#### Methods
+* Methods
 
 | name | description | type|
 |:----:|:-----------:|:----:|
 | **getInstance** | retrun leaflet Popup instance | `L.Popup` |
 
-#### Props
+* Props
 
 | name | description | type | default |
 |:----:|:-----------:|:----:|:-------:|
@@ -134,7 +134,7 @@ Used to open popups in certain places of the map ( https://leafletjs.com/referen
 | **name** | Control layers display name | `string` | `undefined` |
 | **events** | List of events to listen | `Array` | `[]` |
 
-Exemple: 
+* Exemple: 
 
 ```svelte
 <script>
@@ -160,13 +160,13 @@ Exemple:
 
 Used to display small texts on top of map layers ( https://leafletjs.com/reference.html#tooltip).
 
-#### Methods
+* Methods
 
 | name | description | type|
 |:----:|:-----------:|:----:|
 | **getInstance** | retrun leaflet ToolTip instance | `L.ToolTip` |
 
-#### Props
+* Props
 
 | name | description | type | default |
 |:----:|:-----------:|:----:|:-------:|
@@ -175,7 +175,7 @@ Used to display small texts on top of map layers ( https://leafletjs.com/referen
 | **name** | Control layers display name | `string` | `undefined` |
 | **events** | List of events to listen | `Array` | `[]` |
 
-Exemple: 
+* Exemple: 
 
 ```svelte
 <script>

@@ -449,14 +449,194 @@ Layer for drawing rectangle on the map ( https://leafletjs.com/reference.html#re
 
 ***
 
-# Group
+## Group
+
+### LayerGroup
+
+Used to group several layers and handle them as one. If you add it to the map, any layers added or removed from the group will be added/removed on the map as well ( https://leafletjs.com/reference.html#layergroup).
+
+* Methods
+
+| name | description | type|
+|:----:|:-----------:|:----:|
+| **getInstance** | retrun leaflet LayerGroup instance | `L.LayerGroup` |
+
+* Props
+
+| name | description | type | default |
+|:----:|:-----------:|:----:|:-------:|
+| **zIndex** | zIndex of the grid layer | `number` | `1` |
+| **options** | LayerGroup option see leafletjs documentation  | `Object` | `{}` |
+| **name** | Control layers display name | `string` | `undefined` |
+| **events** | List of events to listen | `Array` | `[]` |
+
+* Exemple: 
+
+```svelte
+<script>
+    import { Map, TileLayer, LayerGroup, Marker } from 'svelte-map-leaflet'
+
+    const mapOptions = { center: [40.6852119,-74.0788838], zoom: 10};
+    const tileUrl = "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png";
+    const markerlatLng1 = [56.1210604, -3.021240];
+    const markerlatLng2 = [60.1210604, -8.021240];
+</script>
+
+<Map options={mapOptions}>
+    <TileLayer url={tileUrl}></TileLayer>
+    <LayerGroup>
+      <Marker latLng={markerlatLng1}></Marker>
+      <Marker latLng={markerlatLng2}></Marker>
+    </LayerGroup>
+</Map>
+```
+
+***
+
+### FeatureGroup
+
+Extended LayerGroup that makes it easier to do the same thing to all its member layers:
+
+* bindPopup binds a popup to all of the layers at once (likewise with bindTooltip)
+* Events are propagated to the FeatureGroup, so if the group has an event handler, it will handle events from any of the layers. This includes mouse events and custom events.
+* Has layeradd and layerremove events
+
+( https://leafletjs.com/reference.html#featuregroup)
+
+* Methods
+
+| name | description | type|
+|:----:|:-----------:|:----:|
+| **getInstance** | retrun leaflet FeatureGroup instance | `L.FeatureGroup` |
+
+* Props
+
+| name | description | type | default |
+|:----:|:-----------:|:----:|:-------:|
+| **zIndex** | zIndex of the grid layer | `number` | `1` |
+| **style** | appearance of a Path | `Object` | https://leafletjs.com/reference.html#path-option |
+| **options** | FeatureGroup option see leafletjs documentation  | `Object` | `{}` |
+| **name** | Control layers display name | `string` | `undefined` |
+| **events** | List of events to listen | `Array` | `[]` |
+
+* Exemple: 
+
+```svelte
+<script>
+    import { Map, TileLayer, FeatureGroup, Marker, Popup } from 'svelte-map-leaflet'
+
+    const mapOptions = { center: [40.6852119,-74.0788838], zoom: 10};
+    const tileUrl = "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png";
+    const markerlatLng1 = [56.1210604, -3.021240];
+    const markerlatLng2 = [60.1210604, -8.021240];
+</script>
+
+<Map options={mapOptions}>
+    <TileLayer url={tileUrl}></TileLayer>
+    <FeatureGroup>
+      <Marker latLng={markerlatLng1}></Marker>
+      <Marker latLng={markerlatLng2}></Marker>
+      <Popup>I'm bind on all markers</Popup>
+    </FeatureGroup>
+</Map>
+```
+
+***
+
+### GeoJson
+
+Represents a GeoJSON object or an array of GeoJSON objects. Allows you to parse GeoJSON data and display it on the map. Extends FeatureGroup ( https://leafletjs.com/reference.html#geojson).
+
+* Methods
+
+| name | description | type|
+|:----:|:-----------:|:----:|
+| **getInstance** | retrun leaflet GeoJson instance | `L.GeoJson` |
+
+* Props
+
+| name | description | type | default |
+|:----:|:-----------:|:----:|:-------:|
+| **data** | array of GeoJSON object | `Array` | `[]` |
+| **zIndex** | zIndex of the grid layer | `number` | `1` |
+| **style** | appearance of a Path | `Object` | https://leafletjs.com/reference.html#path-option |
+| **options** | GeoJson option see leafletjs documentation  | `Object` | `{}` |
+| **name** | Control layers display name | `string` | `undefined` |
+| **events** | List of events to listen | `Array` | `[]` |
+
+* Exemple: 
+
+```svelte
+<script>
+    import { Map, TileLayer, GeoJson, Popup } from 'svelte-map-leaflet'
+
+    const mapOptions = { center: [40.6852119,-74.0788838], zoom: 10};
+    const tileUrl = "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png";
+    const geoJsonData = {"type":"FeatureCollection","features":[
+      {"type":"Feature","id":"01","properties":{"name":"Alabama", "color" : "green"},"geometry":{"type":"Polygon","coordinates":[[[-87.359296,35.00118],[-85.606675,34.984749],[-85.431413,34.124869],[-85.184951,32.859696]]]}},
+      {"type":"Feature","id":"02","properties":{"name":"Alaska","color" : "blue"},"geometry":{"type":"MultiPolygon","coordinates":[[[[-131.602021,55.117982],[-177.964321,51.651078],[-178.123152,51.919448]]],[[[-187.107557,52.992929],[-187.293773,52.927205],[-187.304726,52.823143],[-188.90491,52.762897],[-188.642017,52.927205],[-188.642017,53.003883],[-187.107557,52.992929]]]]}},
+    ]}
+    const geoJsonOption = {
+    style: function (feature) {
+      return {color: feature.properties.color};
+    }
+  }
+</script>
+
+<Map options={mapOptions}>
+    <TileLayer url={tileUrl}></TileLayer>
+    <GeoJson data={geoJsonData} options={geoJsonOption}>
+      <Popup>
+        I'm bind on all Polygon
+      </Popup>
+    </GeoJson>
+</Map>
+```
+
+***
+
+## Overlay
+
+### ImageOverlay
 
 //TODO
 
-# Control
+***
+
+### VideoOverlay
 
 //TODO
 
-# Overlay
+***
+
+### SvgOverlay
 
 //TODO
+
+***
+
+## Control
+
+### Zoom
+
+//TODO
+
+***
+
+### Scale
+
+//TODO
+
+***
+
+### Attribution
+
+//TODO
+
+***
+
+### Layer
+
+//TODO
+
+***

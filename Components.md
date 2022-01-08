@@ -619,24 +619,151 @@ Represents a GeoJSON object or an array of GeoJSON objects. Allows you to parse 
 
 ### Zoom
 
-//TODO
+A basic zoom control with two buttons (zoom in and zoom out). It is put on the map by default unless you set its zoomControl option to false ( https://leafletjs.com/reference.html#control-zoom)
+
+* Methods
+
+| name | description | type|
+|:----:|:-----------:|:----:|
+| **getInstance** | retrun leaflet Control.Zoom instance | `L.Control.Zoom` |
+
+* Props
+
+| name | description | type | default |
+|:----:|:-----------:|:----:|:-------:|
+| **options** | Control.Zoom option see leafletjs documentation  | `Object` | `{}` |
+| **position** | position of the control on map | `string` | `'topleft'` |
+
+* Exemple: 
+
+```svelte
+<script>
+    import { Map, TileLayer, Zoom } from 'svelte-map-leaflet';
+
+    const mapOptions = { center: [40.6852119,-74.0788838], zoom: 10, zoomControl: false};
+    const tileUrl = "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png";
+    const zoomOption = {zoomInText: 'ZI', zoomOutText: 'ZO'};
+</script>
+
+<Map options={mapOptions}>
+    <TileLayer url={tileUrl}></TileLayer>
+    <Zoom options={zoomOption}></Zoom>
+</Map>
 
 ***
 
 ### Scale
 
-//TODO
+A simple scale control that shows the scale of the current center of screen in metric (m/km) and imperial (mi/ft) systems ( https://leafletjs.com/reference.html#control-scale)
+
+* Methods
+
+| name | description | type|
+|:----:|:-----------:|:----:|
+| **getInstance** | retrun leaflet Control.Scale instance | `L.Control.Scale` |
+
+* Props
+
+| name | description | type | default |
+|:----:|:-----------:|:----:|:-------:|
+| **options** | Control.Scale option see leafletjs documentation  | `Object` | `{}` |
+| **position** | position of the control on map | `string` | `'bottomleft'` |
+
+* Exemple: 
+
+```svelte
+<script>
+    import { Map, TileLayer, Scale } from 'svelte-map-leaflet';
+
+    const mapOptions = { center: [40.6852119,-74.0788838], zoom: 10 };
+    const tileUrl = "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png";
+    const scaleOption = {maxWidth: 400, imperial: false};
+</script>
+
+<Map options={mapOptions}>
+    <TileLayer url={tileUrl}></TileLayer>
+    <Scale options={scaleOption}></Scale>
+</Map>
 
 ***
 
 ### Attribution
 
-//TODO
+The attribution control allows you to display attribution data in a small text box on a map. It is put on the map by default unless you set its attributionControl option to false ( https://leafletjs.com/reference.html#control-attribution)
 
+* Methods
+
+| name | description | type|
+|:----:|:-----------:|:----:|
+| **getInstance** | retrun leaflet Control.Attribution instance | `L.Control.Attribution` |
+
+* Props
+
+| name | description | type | default |
+|:----:|:-----------:|:----:|:-------:|
+| **prefix** | text before the attributions | `string` | `'Leaflet'` |
+| **position** | position of the control on map | `string` | `'botttomright'` |
+
+* Exemple: 
+
+```svelte
+<script>
+    import { Map, TileLayer, Attribution } from 'svelte-map-leaflet';
+
+    const mapOptions = { center: [40.6852119,-74.0788838], zoom: 10, attributionControl: false };
+    const tileUrl = "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png";
+    const attributionPrefix = "svelte-leaflet";
+</script>
+
+<Map options={mapOptions}>
+    <TileLayer url={tileUrl}></TileLayer>
+    <Attribution prefix={attributionPrefix}></Attribution>
+</Map>
 ***
 
 ### Layer
 
-//TODO
+The layers control gives users the ability to switch between different base layers and switch overlays on/off ( https://leafletjs.com/reference.html#control-layers)
+
+* Methods
+
+| name | description | type|
+|:----:|:-----------:|:----:|
+| **getInstance** | retrun leaflet Control.Scale instance | `L.Control.Layers` |
+
+* Props
+
+| name | description | type | default |
+|:----:|:-----------:|:----:|:-------:|
+| **options** | Control.Layers option see leafletjs documentation  | `Object` | `{}` |
+| **position** | position of the control on map | `string` | `'bottomleft'` |
+
+* Exemple: 
+
+```svelte
+<script>
+    import { Map, TileLayer, Layers, Overlay, BaseLayer, Marker, Circle, LayerGroup } from 'svelte-map-leaflet';
+
+    const mapOptions = { center: [40.6852119,-74.0788838], zoom: 10 };
+    const tileUrl = "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png";
+    const scaleOption = {maxWidth: 400, imperial: false};
+</script>
+
+  <Map  options={mapOptions}>
+    <TileLayer url={tileUrl}></TileLayer>
+    <Layers>
+      <Overlay>
+        <Marker name="Marker 1" latLng={[56.1210604, -3.021240]}></Marker>
+        <Marker name="Marker 2" latLng={[60.1210604, -8.021240]}></Marker>
+      </Overlay>
+      <BaseLayer>
+        <Circle name="Display circle" latLng={[42.1210604, -9.021240]} radius={10}></Circle>
+        <LayerGroup name="Display group of layers">
+          <Marker latLng={[48.1210604, -5.021240]}></Marker>
+          <Circle latLng={[46.1210604, -5.021240]} radius={10}></Circle>
+        </LayerGroup>
+      </BaseLayer>
+    </Layers>
+  </Map>
 
 ***

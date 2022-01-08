@@ -29,7 +29,11 @@ The central class of the API , it is used to create a map and manipulate it ( ht
 
 ***
 
-# TileLayer
+# Layer
+
+## UI
+
+### TileLayer
 
 Used to load and display tile layers on the map ( https://leafletjs.com/reference.html#tilelayer).
 
@@ -68,10 +72,6 @@ Used to load and display tile layers on the map ( https://leafletjs.com/referenc
 
 ***
 
-# Layer
-
-## UI
-
 ### Marker
 
 Used to load and display tile layers on the map ( https://leafletjs.com/reference.html#marker).
@@ -86,12 +86,10 @@ Used to load and display tile layers on the map ( https://leafletjs.com/referenc
 
 | name | description | type | default |
 |:----:|:-----------:|:----:|:-------:|
-| **url** | URL template | `string` | `undefined` |
 | **latLng** | geographical point with a certain latitude and longitude | `L.latLng` | `[0,0]` |
 | **icon** | represents an icon to provide when creating a marker | `L.icon` | `L.Icon.Default` |
 | **opacity** | opacity of the layer | `number` | `1` |
 | **zIndexOffset** | zIndex of the layer | `number` | `1` |
-| **wms** | Used to display WMS services | `boolean` | `false` |
 | **options** | Marker option see leafletjs documentation  | `Object` | `{}` |
 | **name** | Control layers display name | `string` | `undefined` |
 | **events** | List of events to listen | `Array` | `[]` |
@@ -599,19 +597,132 @@ Represents a GeoJSON object or an array of GeoJSON objects. Allows you to parse 
 
 ### ImageOverlay
 
-//TODO
+Used to load and display a single image over specific bounds of the map ( https://leafletjs.com/reference.html#imageoverlay).
+
+* Methods
+
+| name | description | type|
+|:----:|:-----------:|:----:|
+| **getInstance** | retrun leaflet ImageOverlay instance | `L.ImageOverlay` |
+
+* Props
+
+| name | description | type | default |
+|:----:|:-----------:|:----:|:-------:|
+| **url** | URL of image | `string` | `undefined` |
+| **opacity** | opacity of the layer | `number` | `1` |
+| **zIndex** | zIndex of the layer | `number` | `1` |
+| **bounds** | bounds that this ImageOverlay covers | `Array` | `[]` |
+| **options** | ImageOverlay option see leafletjs documentation  | `Object` | `{}` |
+| **name** | Control layers display name | `string` | `undefined` |
+| **events** | List of events to listen | `Array` | `[]` |
+
+* Exemple: 
+
+```svelte
+<script>
+    import { Map, TileLayer, ImageOverlay } from 'svelte-map-leaflet'
+
+    const mapOptions = { center: [40.6852119,-74.0788838], zoom: 10};
+    const tileUrl = "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png";
+
+    const imageUrl = 'http://www.lib.utexas.edu/maps/historical/newark_nj_1922.jpg';
+    const imageBounds = [[40.712216, -74.22655], [40.773941, -74.12544]];
+</script>
+
+<Map options={mapOptions}>
+    <TileLayer url={tileUrl}></TileLayer>
+    <ImageOverlay url={imageUrl} bounds={imageBounds}></ImageOverlay>
+</Map>
+```
 
 ***
 
 ### VideoOverlay
 
-//TODO
+Used to load and display a video player over specific bounds of the map ( https://leafletjs.com/reference.html#videooverlay).
+
+* Methods
+
+| name | description | type|
+|:----:|:-----------:|:----:|
+| **getInstance** | retrun leaflet VideoOverlay instance | `L.VideoOverlay` |
+
+* Props
+
+| name | description | type | default |
+|:----:|:-----------:|:----:|:-------:|
+| **url** | URL of video | `string` | `undefined` |
+| **opacity** | opacity of the layer | `number` | `1` |
+| **zIndex** | zIndex of the layer | `number` | `1` |
+| **bounds** | bounds that this ImageOverlay covers | `Array` | `[]` |
+| **options** | VideoOverlay option see leafletjs documentation  | `Object` | `{}` |
+| **name** | Control layers display name | `string` | `undefined` |
+| **events** | List of events to listen | `Array` | `[]` |
+
+* Exemple: 
+
+```svelte
+<script>
+    import { Map, TileLayer, VideoOverlay } from 'svelte-map-leaflet'
+
+    const mapOptions = { center: [40.6852119,-74.0788838], zoom: 10};
+    const tileUrl = "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png";
+
+    const videoUrl = 'https://www.mapbox.com/bites/00188/patricia_nasa.webm';
+    const videoBounds = [[ 32, -130], [ 13, -100]];
+</script>
+
+<Map options={mapOptions}>
+    <TileLayer url={tileUrl}></TileLayer>
+    <VideoOverlay url={videoUrl} bounds={videoBounds}></VideoOverlay>
+</Map>
+```
 
 ***
 
 ### SvgOverlay
 
-//TODO
+Used to load, display and provide DOM access to an SVG file over specific bounds of the map ( https://leafletjs.com/reference.html#svgoverlay).
+
+* Methods
+
+| name | description | type|
+|:----:|:-----------:|:----:|
+| **getInstance** | retrun leaflet SVGOverlay instance | `L.SVGOverlay` |
+
+* Props
+
+| name | description | type | default |
+|:----:|:-----------:|:----:|:-------:|
+| **svgProps** | Props to send to svg element | `Object` | `{}` |
+| **opacity** | opacity of the layer | `number` | `1` |
+| **zIndex** | zIndex of the layer | `number` | `1` |
+| **bounds** | bounds that this ImageOverlay covers | `Array` | `[]` |
+| **options** | SVGOverlay option see leafletjs documentation  | `Object` | `{}` |
+| **name** | Control layers display name | `string` | `undefined` |
+| **events** | List of events to listen | `Array` | `[]` |
+
+* Exemple: 
+
+```svelte
+<script>
+    import { Map, TileLayer, SvgOverlay } from 'svelte-map-leaflet'
+
+    const mapOptions = { center: [40.6852119,-74.0788838], zoom: 10};
+    const tileUrl = "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png";
+
+    const svgProps = { xmlns: "http://www.w3.org/2000/svg", viewBox: "0 0 200 200" };
+    const svgBounds = [[ 32, -130], [ 13, -100]];
+</script>
+
+<Map options={mapOptions}>
+    <TileLayer url={tileUrl}></TileLayer>
+    <SvgOverlay {svgProps} bounds={svgBounds}>
+      <rect width="200" height="200"/><rect x="75" y="23" width="50" height="50" style="fill:red"/><rect x="75" y="123" width="50" height="50" style="fill:#0013ff"/>
+    </SvgOverlay>
+</Map>
+```
 
 ***
 
@@ -725,7 +836,7 @@ The attribution control allows you to display attribution data in a small text b
 
 ***
 
-### Layer
+### Layers
 
 The layers control gives users the ability to switch between different base layers and switch overlays on/off ( https://leafletjs.com/reference.html#control-layers)
 
@@ -733,7 +844,7 @@ The layers control gives users the ability to switch between different base laye
 
 | name | description | type|
 |:----:|:-----------:|:----:|
-| **getInstance** | retrun leaflet Control.Scale instance | `L.Control.Layers` |
+| **getInstance** | retrun leaflet Control.Layers instance | `L.Control.Layers` |
 
 * Props
 

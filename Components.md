@@ -649,6 +649,7 @@ A basic zoom control with two buttons (zoom in and zoom out). It is put on the m
     <TileLayer url={tileUrl}></TileLayer>
     <Zoom options={zoomOption}></Zoom>
 </Map>
+```
 
 ***
 
@@ -684,6 +685,7 @@ A simple scale control that shows the scale of the current center of screen in m
     <TileLayer url={tileUrl}></TileLayer>
     <Scale options={scaleOption}></Scale>
 </Map>
+```
 
 ***
 
@@ -719,6 +721,8 @@ The attribution control allows you to display attribution data in a small text b
     <TileLayer url={tileUrl}></TileLayer>
     <Attribution prefix={attributionPrefix}></Attribution>
 </Map>
+```
+
 ***
 
 ### Layer
@@ -746,7 +750,6 @@ The layers control gives users the ability to switch between different base laye
 
     const mapOptions = { center: [40.6852119,-74.0788838], zoom: 10 };
     const tileUrl = "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png";
-    const scaleOption = {maxWidth: 400, imperial: false};
 </script>
 
   <Map  options={mapOptions}>
@@ -765,5 +768,5 @@ The layers control gives users the ability to switch between different base laye
       </BaseLayer>
     </Layers>
   </Map>
-
+```
 ***

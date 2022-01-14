@@ -32,7 +32,7 @@ Import leaflet global css :  `import 'leaflet/dist/leaflet.css';`
 | Attribution | ✅ |
 | BaseLayer | ✅ |
 | Overlay | ✅ |
-| CustomControl | 🚧 |
+| CustomControl | ✅ |
 
 #### Layer Group
 | Name | Status |

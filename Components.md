@@ -881,3 +881,42 @@ The layers control gives users the ability to switch between different base laye
   </Map>
 ```
 ***
+
+### Control
+
+Create custom control for your map.
+
+* Methods
+
+| name | description | type|
+|:----:|:-----------:|:----:|
+| **getInstance** | retrun leaflet Control.Layers instance | `L.Control.Layers` |
+
+* Props
+
+| name | description | type | default |
+|:----:|:-----------:|:----:|:-------:|
+| **position** | position of the control on map | `string` | `'topright'` |
+
+* Exemple: 
+
+```svelte
+<script>
+    import { Map, TileLayer, Control, Marker } from 'svelte-map-leaflet';
+
+    const mapOptions = { center: [40.6852119,-74.0788838], zoom: 10 };
+    const tileUrl = "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png";
+    let lat = 40.6852119;
+    let lng = -74.0788838;
+</script>
+
+  <Map  options={mapOptions}>
+    <TileLayer url={tileUrl}></TileLayer>
+    <Control>
+      <label>Lat</label><input bind:value={lat}>
+      <label>Lng</label><input bind:value={lng}>
+    </Control>
+    <Marker latLng={[lat,lng]}></Marker>
+  </Map>
+```
+***
